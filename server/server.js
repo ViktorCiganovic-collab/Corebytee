@@ -8,8 +8,36 @@ const path = require('path');
 const app = express();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
+const fs = require('fs');
+const isProduction = process.env.NODE_ENV === 'production';
+
+function getClientUrl(req) {
+  if (process.env.CLIENT_URL) {
+    return process.env.CLIENT_URL.replace(/\/$/, '');
+  }
+  if (isProduction) {
+    return 'https://corebyte-tmf2.onrender.com';
+  }
+  return req.headers.origin || 'http://localhost:5173';
+}
+
 // CORS and body-parser middleware
-app.use(cors({ origin: 'http://localhost:5173' }));
+const allowedOrigins = [
+  'https://corebyte-tmf2.onrender.com',
+  'http://localhost:5173',
+];
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS not allowed for origin: ${origin}`));
+    },
+    credentials: true,
+  })
+);
 
 //connect to mongoDB database 
 const mongoURI = process.env.MONGO_URI;
@@ -199,6 +227,7 @@ app.get('/products/:slug', async (req, res) => {
 // For creating payment requests
 app.post('/payment-request', async (req, res) => {
   //extract and get data from the request
+  const clientUrl = getClientUrl(req);
   const { firstName, lastName, email, address, cart } = req.body;
 
   // if some field is empty or cart is empty server returns bad client request - server status 400
@@ -266,8 +295,8 @@ return res.status(400).json({
         address,
         cart: JSON.stringify(cart),
       },
-      success_url: 'http://localhost:5173/payment-success?session_id={CHECKOUT_SESSION_ID}',
-      cancel_url: 'http://localhost:5173/payment-cancel',
+      success_url: `${clientUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${clientUrl}/payment-cancel`,
     });
     // with this code our backend replies to frontend with id of the payment session and session.url is the url created by stripe and proceeded to customer that is rerouted
     res.json({ sessionId: session.id, url: session.url });
@@ -279,13 +308,13 @@ return res.status(400).json({
 });
 
 // if payment is succesful /confirm-order API endpoint is called so an order is saved to the database
-{/* Prima sessionId od frontenda (sa /payment-success stranice).
+/* Prima sessionId od frontenda (sa /payment-success stranice).
 
 Kod Stripea provjerava sesiju (stripe.checkout.sessions.retrieve(sessionId)) i gleda da li je payment_status === 'paid'.
 
 Provjerava u MongoDB-u da li već postoji Order sa tim stripeSessionId (da ne napravi duplikat).
 
-Ako ne postoji, pravi novi Order (sa totalAmount / 100 nazad u krunama), snima ga preko .save() i vraća 201.*/}
+Ako ne postoji, pravi novi Order (sa totalAmount / 100 nazad u krunama), snima ga preko .save() i vraća 201.*/
 app.post('/confirm-order', async (req, res) => {
   const { sessionId } = req.body;
 
@@ -379,11 +408,13 @@ res.status(500).json({ error: err.message });
 });
 
 // 2. Static + SPA catch-all uvijek na kraju
-const buildPath = path.join(__dirname, 'dist');
-app.use(express.static(buildPath));
-app.get('/{*splat}', (req, res) => {
-  res.sendFile(path.join(buildPath, 'index.html'));
-});
+const buildPath = path.join(__dirname, '../client/dist');
+if (fs.existsSync(path.join(buildPath, 'index.html'))) {
+  app.use(express.static(buildPath));
+  app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(buildPath, 'index.html'));
+  });
+}
 
 // Start the server
 const PORT = process.env.PORT || 5000;
