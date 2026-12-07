@@ -1,0 +1,64 @@
+.deals_page {
+  margin-top: 150px !important;
+  color: #f4f6f8;
+}
+
+.productInformation {
+  padding: 20px;
+  background: rgba(18, 20, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  height: auto;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.productInformation:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.info_about_item {
+  background: rgba(35, 35, 45, 0.2) !important;
+  padding: 10px !important;
+  border-radius: 6px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.pictureItem {
+  min-height: 350px !important;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Naslov, cijena i discount bedž */
+.dealTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dealPrice {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.dealBadge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fef08a;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}

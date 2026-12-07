@@ -1,0 +1,28 @@
+
+
+.gaming-pc-slider {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gaming-pc-slider .carousel-item {
+  width: 100%;
+}
+
+.gaming-pc-slider .row {
+  width: 100%;
+  margin: 0;
+}
+
+.gaming-pc-slider .card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gaming-pc-slider .card-img-top {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+}

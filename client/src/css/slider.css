@@ -1,0 +1,93 @@
+/* Širina slidera (možeš obrisati max-width ako želiš da ide od ruba do ruba ekrana) */
+.cb-slider {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 12px;
+  padding-top: 120px !important;
+ 
+}
+
+/* Visina slajda na desktopu */
+.cb-slider .carousel-item {
+  position: relative;
+  height: 90%;
+  background-color: #05070b;
+  padding-top: 20px;
+}
+
+/* Tamni gradijent preko slike da tekst i gumb budu jasno čitljivi */
+.cb-slider .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 7, 11, 0.86) 0%,
+    rgba(5, 7, 11, 0.45) 55%,
+    rgba(5, 7, 11, 0.15) 100%
+  );
+  pointer-events: none;
+}
+
+/* Slika točno ispunjava visinu i širinu slajda */
+.cb-slider .cb-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Tekst iznad gradijenta */
+.cb-slider .carousel-caption {
+  z-index: 2;
+  left: 3rem;
+  right: 3rem;
+  bottom: 2.5rem;
+}
+
+/* Brži fade prijelaz */
+.cb-slider.carousel-fade .carousel-item {
+  transition-duration: 0.65s;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .cb-slider {
+    border-radius: 0;
+  }
+
+  .cb-slider .carousel-item {
+    height: 350px;
+  }
+
+  .cb-slider .carousel-caption {
+    left: 2rem;
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+/* Mobitel */
+@media (max-width: 575.98px) {
+  .cb-slider .carousel-item {
+    height: 245px;
+  }
+
+  .cb-slider .carousel-caption {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+
+  .cb-slider .carousel-caption h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .cb-slider .carousel-caption p {
+    font-size: 0.82rem;
+    margin-bottom: 0.5rem;
+  }
+}

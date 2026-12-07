@@ -1,0 +1,54 @@
+.qv-row {
+  margin-left: auto;
+  margin-right: auto; 
+}
+
+.qv-info {
+height: 100%;
+}
+
+.qv-img {
+  max-height: auto ;
+  object-fit: cover;
+  width: 100%;
+}
+
+.qv-title {
+  font-size: 1.05rem;
+}
+
+.qv-promo {
+  opacity: 0.9;
+  
+}
+
+.qv-list li {
+  margin-bottom: 4px;
+}
+
+.showCase {
+background: rgba(18, 20, 24, 0.82);
+border-radius: 8px;
+box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative !important;}
+
+  .figcapt {
+  position: absolute;
+  top: -70px !important;
+  left: -20px !important;
+  text-decoration: underline red;
+ text-shadow:
+  0 4px 14px rgba(0, 0, 0, 0.85),
+  0 0 18px rgba(0, 180, 255, 0.35);
+  }
+
+  @media (max-width: 768px) {
+    .figcapt {
+  position: absolute;
+  top: -60px !important;
+  left: -20px !important;
+  }
+  }

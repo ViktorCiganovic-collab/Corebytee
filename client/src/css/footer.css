@@ -1,0 +1,35 @@
+.cb-footer {
+  background: rgba(8, 15, 26, 0.92);
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  backdrop-filter: blur(10px);  
+  width: 100%;
+}
+
+.cb-footer-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cb-footer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.cb-footer-links a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.cb-footer-links a:hover {
+  color: #38bdf8;
+}
+
+.cb-sep {
+  margin: 0 10px;
+  color: rgba(255, 255, 255, 0.35);
+}

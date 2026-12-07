@@ -1,0 +1,46 @@
+
+
+.whishlistPage {
+margin-top: 150px;
+}
+
+.boxInformation {
+  padding: 20px;
+  background: rgba(18, 20, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  height: auto;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pictureItem {
+  min-height: 350px !important;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.dealBadge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fef08a;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.brandInformation {
+  color: #38bdf8;
+  background: rgba(15, 28, 46, 0.55) !important;
+    border: 1px solid #38bdf8;
+ padding: 10px;
+ border-radius: 8px;
+  margin: 0;
+
+}

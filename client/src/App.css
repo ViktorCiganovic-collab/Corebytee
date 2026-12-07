@@ -1,0 +1,25 @@
+
+body {
+width: 100%;
+min-height: 100vh !important;
+background-color: #0b0f17 !important;
+background-image: linear-gradient(rgba(5, 7, 11, 0.58), rgba(5, 7, 11, 0.58)), url('./media/mainpage_bg.png') !important; 
+background-attachment: fixed;
+background-repeat: no-repeat !important;
+background-size: cover !important;
+}
+
+.cb-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  display: flex !important;
+  justify-content: center !important;
+  padding-bottom: 70px;
+  flex-direction: column !important;
+    justify-content: space-between !important;
+
+  min-height: 100vh !important;
+}
+

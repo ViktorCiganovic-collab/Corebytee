@@ -1,0 +1,108 @@
+
+.catalogue {
+width: 100%;
+height: 80%;
+padding-top: 130px;
+}
+
+.side_menu {
+background: rgba(18, 20, 24, 0.82);
+backdrop-filter: blur(8px);
+padding: 12px;
+border-radius: 8px;
+position: sticky;
+top: 120px;
+}
+
+.priceIntervalcontroller {
+  width: 100%;
+}
+
+.priceLabels {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.priceLabels input[type="range"] {
+  width: 100%;
+  margin: 4px 0 0 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+
+.brand {
+border-bottom: 1px solid black;
+}
+
+.brandIdentifier {
+margin-left: 5px;
+font-size: 0.75rem;
+padding: 8px;
+cursor: pointer;
+}
+
+.productCard {
+background: rgba(18, 20, 24, 0.82);
+  backdrop-filter: blur(8px);
+
+  border: none;
+  border-radius: 12px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+border-radius: 8px;
+margin-bottom: 10px;
+padding: 8px;
+flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+
+}
+.productCard .infoArea,
+.productCard .infoArea h5,
+.productCard .infoArea p,
+.productCard .infoArea strong {
+  text-decoration: none !important;
+  color: white !important;
+}
+
+.productCard img {
+  border-radius: 8px !important;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.productCard img {
+border-radius: 8px !important;
+width: 40%;
+}
+
+.infoArea {
+margin-left: 8px;
+}
+
+.attributesProducts {
+font-size: 0.75rem;
+}
+
+.banner_area {
+position: sticky;
+top: 120px;
+}
+
+.banner {
+width: 100%;
+height: auto;
+}
+
+.headlightedCategory {
+  color: #e0f7ff;
+  font-weight: 600;
+  text-shadow:
+    0 0 8px rgba(56, 189, 248, 0.5),
+    0 0 20px rgba(56, 189, 248, 0.22);
+  transition: all 0.2s ease;
+}
