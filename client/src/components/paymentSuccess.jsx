@@ -24,7 +24,7 @@ export default function PaymentSuccess() {
 
     let isMounted = true;
 
-    fetch('http://localhost:5000/confirm-order', {
+    fetch('https://corebyte-tmf2.onrender.com/confirm-order', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

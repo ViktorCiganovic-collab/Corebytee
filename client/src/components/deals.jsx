@@ -8,7 +8,7 @@ import "../css/deals.css";
 const Deals = () => {
   const [deals, setDeals] = useState([]);
   const [loading, setLoading] = useState(false);
-  const API_URL = "http://localhost:5000/products";
+  const API_URL = "https://corebyte-tmf2.onrender.com/products";
 
   const fetchProducts = async () => {
     try {

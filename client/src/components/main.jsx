@@ -15,7 +15,7 @@ const [gamingProducts, setGamingProducts] = useState([]);
 const [loading, setLoading] = useState(false);
 const { category, setCategory } = useContext(GlobalContext);
 
-const API_URL = "http://localhost:5000/products";
+const API_URL = "https://corebyte-tmf2.onrender.com/products";
 
 const fetchGamingPCs = async (slug) => {
 try {

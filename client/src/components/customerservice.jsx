@@ -16,7 +16,7 @@ const [phoneNumber, setPhoneNumber] = useState("");
 const [question, setQuestion] = useState("");
 const [success, setSuccess] = useState(false);
 const [sending, setSending] = useState(false);
-const API_URL = "http://localhost:5000/products";
+const API_URL = "https://corebyte-tmf2.onrender.com/products";
 const [isHovered, setIsHovered] = useState(false);
 const [showItem, setShowItem] = useState("");
 

@@ -21,7 +21,7 @@ import { GlobalContext } from "../services/Globalprovider";
 
 const Detailpage = () => {
 const { productname } = useParams();
-const API_URL = "http://localhost:5000/products";
+const API_URL = "https://corebyte-tmf2.onrender.com/products";
 const [product, setProduct] = useState(null);
 const [loading, setLoading] = useState(true);
 const [Added, setAdded] = useState("");
