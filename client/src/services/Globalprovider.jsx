@@ -24,16 +24,24 @@ const [wishlist, setWishlist] = useState(() => {
     const savedWishlist = localStorage.getItem('wishlist');
     return savedWishlist ? JSON.parse(savedWishlist) : [];
   });
+const [showToast, setShowToast] = useState(false);
+const [toastMessage, setToastMessage] = useState("");
+
+const triggerToast = (message) => {
+    setToastMessage(message);
+    setShowToast(true);
+  };
 
 const AddtoCart = (Addedproduct) => {
 
     var productExists = basket.find((item) => item.name === Addedproduct.name);
     if (!productExists) {
         setBasket([...basket, {...Addedproduct, quantity: 1}]);
-
+        triggerToast(`${Addedproduct.name} was added to shopping cart`);
     } else {
         setBasket(basket.map(item => item.name === Addedproduct.name ? {...item, quantity: item.quantity + 1} : item));
-    }       
+        triggerToast(`1x ${Addedproduct.name} added to cart`);
+      }       
     
   }
 
@@ -45,6 +53,7 @@ const Remove_from_cart = (removed_item) => {
   if (itemToRemove.quantity === 1) {
     // Remove the item completely from basket
     setBasket(basket.filter(item => item.name !== removed_item.name));
+    triggerToast(`${removed_item.name} removed from shopping cart`);
   } else {
     // Decrease quantity by 1
     setBasket(basket.map(item =>
@@ -52,7 +61,10 @@ const Remove_from_cart = (removed_item) => {
         ? { ...item, quantity: item.quantity - 1 }
         : item
     ));
-  }
+    triggerToast(
+    `Removed 1x ${removed_item.name} from cart`
+  );
+  }  
 }
 
 const ClearCart = () => {
@@ -83,6 +95,7 @@ const AddToWhishList = (item) => {
 
   setWishlist(updated);
   localStorage.setItem(WISHLIST_KEY, JSON.stringify(updated));
+  triggerToast(`${item.name} added to favorites`)
 };
 
 const RemoveFromFavorites = (item) => {
@@ -111,7 +124,7 @@ useEffect(() => {
   }, [category]); //each time category component renders run this code
 
 return (
-<GlobalContext.Provider value={{category, setCategory, basket, setBasket, wishlist, AddtoCart, Remove_from_cart, ClearCart, Total_quantity, AddToWhishList, RemoveFromFavorites, Total_favorites}}>
+<GlobalContext.Provider value={{category, setCategory, basket, setBasket, wishlist, AddtoCart, Remove_from_cart, ClearCart, Total_quantity, AddToWhishList, RemoveFromFavorites, Total_favorites, triggerToast, showToast, setShowToast, toastMessage}}>
 {children}
 </GlobalContext.Provider>
 )

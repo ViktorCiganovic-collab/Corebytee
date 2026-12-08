@@ -27,7 +27,7 @@ const Whishlist = () => {
               </div>
 
             <div className="d-flex align-items-center justify-content-between gap-2 my-3">
-                <span className="brandInformation">{favorite.brand ? `Brand: ${favorite.brand}` : ""}</span>
+                <span className={favorite.brand ? "brandInformation" : ""}>{favorite.brand !== "" ? `Brand: ${favorite.brand}` : " "}</span>
                 <span><button className="btn btn-danger" onClick={() => RemoveFromFavorites(favorite)}>Remove</button></span>
                 <span>{favorite.inStock ? `Available: ${favorite.inStock}` : ""}</span>
             </div>

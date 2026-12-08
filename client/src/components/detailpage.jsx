@@ -18,6 +18,7 @@ import { BsCart3, BsHeart, BsBell, BsTrash, BsArrowLeftRight, BsShare, BsCardChe
   BsHourglassSplit,
   BsLightningChargeFill, } from 'react-icons/bs';
 import { GlobalContext } from "../services/Globalprovider";
+import { Toast, ToastContainer } from "react-bootstrap";
 
 const Detailpage = () => {
 const { productname } = useParams();
@@ -27,8 +28,7 @@ const [loading, setLoading] = useState(true);
 const [Added, setAdded] = useState("");
 const [error, setError] = useState("");
 const [isInBasket ,setIsInBasket] = useState(false);
-
-const {AddtoCart, Remove_from_cart, Total_quantity, basket, AddToWhishList} = useContext(GlobalContext);
+const {AddtoCart, Remove_from_cart, Total_quantity, basket, AddToWhishList, triggerToast, showToast, setShowToast, toastMessage} = useContext(GlobalContext);
 
 const fetchProduct = async () => {
   setLoading(true);
@@ -71,6 +71,24 @@ setIsInBasket(true);
 
       {/* <Col xs={12} className="px-0 px-md-2"> */}
       <main className='detailCard d-flex flex-row h-100 flex-wrap justify-content-around align-items-center p-5'>    
+
+        <ToastContainer
+  position="center-center"
+  className="p-3 position-fixed"
+  style={{ zIndex: 1080}}
+>
+  <Toast
+    onClose={() => setShowToast(false)}
+    show={showToast}
+    delay={2500}
+    autohide
+    className="custom-cart-toast"
+  >
+    <Toast.Body className="d-flex align-items-center justify-content-between gap-3">
+      <span>✓ {toastMessage}</span>
+    </Toast.Body>
+  </Toast>
+</ToastContainer>
       
       <Col md={6}>
       <img src={product?.imageUrl} className="productPicture img-fluid rounded-3"></img>
@@ -157,7 +175,7 @@ setIsInBasket(true);
 
 
         <div className="moreOptions d-flex justify-content-around mt-2 flex-wrap">
-          <span className="p-2 favoriteAddit" onClick={() => AddToWhishList(product)}><BsHeart size={18} aria-hidden="true" style={{ color: "#e63946", fill: "#e63946" }} /> <span className="moreOptionslabel"> Wishlist</span></span>
+          <span className="p-2 favoriteAddit" onClick={() => AddToWhishList(product)}><BsHeart size={18} aria-hidden="true" /> <span className="moreOptionslabel"> Wishlist</span></span>
           <span className="p-2"><BsBell size={18} aria-hidden="true" /><span className="moreOptionslabel"> Notify me</span></span>
           <span className="p-2"><BsArrowLeftRight size={18} aria-hidden="true" /><span className="moreOptionslabel"> Compare</span></span>
           <span className="p-2"><BsShare size={18} aria-hidden="true" /> <span className="moreOptionslabel"> Share</span></span>
