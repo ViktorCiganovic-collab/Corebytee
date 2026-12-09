@@ -224,6 +224,100 @@ app.get('/products/:slug', async (req, res) => {
   }
 })
 
+//PUT update product in existing category
+app.put('/product/changeproductdata/:slug', async (req, res) => {
+
+try {
+
+const CategoryFound = await Category.findOne({ slug: req.params.slug });
+
+const allProducts = [];
+  
+for (let i = 0; i < CategoryFound.products.length; i++) {
+
+  const currentProduct = CategoryFound.products[i];
+
+  if (currentProduct.name.trim().toLowerCase() === req.body.name.trim().toLowerCase()) 
+    {
+       const updatedProduct = {
+          ...currentProduct.toObject(),
+          ...req.body}
+        allProducts.push(updatedProduct);
+    }
+    else {
+        allProducts.push(currentProduct);
+    }
+
+}
+
+const categoryToUpdate = await Category.findOneAndUpdate(
+  { slug: req.params.slug }, //filter to find the right category in the database
+  { $set: {product: allProducts} }, // Fields to modify
+  { new: true, runValidators: true } // optional , return updated document and validate
+)  
+res.status(200).json(categoryToUpdate);
+}  
+
+catch (err) {
+  res.status(500).json({message: err.message});
+}
+});
+
+//POST add new product to existing category
+app.post('/products/newproduct/:categoryname', async (req, res) => {
+try
+{const decodedname = decodeURIComponent(req.params.categoryname || "").trim();
+const updatedCategory = await Category.findOne({ name: decodedname });
+const addedProduct = req.body; 
+
+if (!updatedCategory)
+{
+  return res.status(404).json({ message: "404 - Not found"});
+}
+    if (!addedProduct || Object.keys(addedProduct).length === 0) {
+      return res.status(400).json({ message: 'Product data is required' });
+    }
+
+updatedCategory.products.push(addedProduct);
+
+await updatedCategory.save();
+
+return res.status(201).json({
+      message: 'Product added successfully',
+      category: updatedCategory,
+    });}
+  
+catch (error) {
+    console.error('Error adding product:', error);
+    return res.status(500).json({ message: 'Server error' });
+  }
+
+});
+
+//POST Add new category
+app.post('/products/newcategory', async (req, res) => {
+
+  try {
+    const newCategory = new Category(req.body);
+    await newCategory.save();
+    res.status(201).json(newCategory);
+  } 
+  
+  catch (err) {
+    // Ako kategorija sa tim imenom već postoji (unique: true)
+    if (err.code === 11000) {
+      return res.status(400).json({ error: 'Category with this name already exists' });
+    }
+    // Ako fali neko obavezno polje (npr. imageUrl ili name)
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({ error: err.message });
+    }
+
+    res.status(500).json({ error: err.message });
+  }
+
+})
+
 // For creating payment requests
 app.post('/payment-request', async (req, res) => {
   //extract and get data from the request
