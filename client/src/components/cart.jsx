@@ -72,12 +72,15 @@ const Cart = () => {
   };
 
   return (
-    <div className="cart-page container py-4">
-      <h2 className="text-white">Shopping Cart ({totalCount})</h2>
+    <div className="cart-page container" id="cartSite">
+
 
       {items.length === 0 ? (
-        <div className="cart-empty my-4">
-          <p>Your cart is currently empty.</p>
+        <div className="text-center text-white">
+              <h2 className="text-white">Shopping Cart ({totalCount})</h2>
+        <h1 className="text-center">
+          Your cart is currently empty.
+        </h1>
         </div>
       ) : (
         <Row className="g-4 mt-2">

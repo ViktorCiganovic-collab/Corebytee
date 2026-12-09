@@ -12,9 +12,9 @@
 /* Visina slajda na desktopu */
 .cb-slider .carousel-item {
   position: relative;
-  height: 90%;
+  height: 100%;
   background-color: #05070b;
-  padding-top: 20px;
+  padding-top: 0px;
 }
 
 /* Tamni gradijent preko slike da tekst i gumb budu jasno čitljivi */

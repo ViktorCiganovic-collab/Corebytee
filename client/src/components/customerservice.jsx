@@ -60,8 +60,8 @@ setShowItem(place);
 
         <Row className="d-flex flex-row justify-content-center">
 
-        <Col sm={5}>
-        <aside className="menuNavigation d-flex flex-column g-2 p-3">
+        <Col sm={5} xs={12}>
+        <aside className="menuNavigation d-flex flex-column p-3">
 
         {Object.keys(customerServiceData).map((item, index) => (
           <p key={index} onMouseEnter={() => showTooltip(index)} onMouseLeave={() => setIsHovered(false)} className="menuItem">

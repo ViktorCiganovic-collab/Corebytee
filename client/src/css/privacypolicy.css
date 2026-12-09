@@ -7,7 +7,7 @@ margin-top: 150px;
 }
 
 .infoBox {
-min-height: 400px !important;
+height: auto !important;
 width: 100%;
 background-color: rgba(18, 18,24, 0.1) !important;
 backdrop-filter: blur(10px);
@@ -24,7 +24,7 @@ padding: 15px !important;
 }
 
 .infoBox2 {
- min-height: 400px !important;
+height: auto !important;
 width: 100%;
 background-color: rgba(18, 18,24, 0.1) !important;
 backdrop-filter: blur(10px);

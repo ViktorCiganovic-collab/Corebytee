@@ -29,7 +29,7 @@ const Contact = () => {
 
   return (
     <div className="privacypolicyPage w-100">
-      <Row className="d-flex flex-column flex-md-row justify-content-center gap-3">
+      <Row className="d-flex flex-column flex-md-row justify-content-center gap-1">
         <Col md={6} xs={10}>
           <section className="infoBox">
             <h3>Contact Us</h3>
