@@ -263,6 +263,25 @@ catch (err) {
 }
 });
 
+//PUT update category 
+app.put('/products/:slug', async (req, res) => {
+
+try {
+const updatedCategory = await Category.findOneAndUpdate(
+  {slug: req.params.slug},
+  {$set: req.body},
+  {new: true, runValidators: true}
+);
+if (!updatedCategory) {
+  return res.status(404).json({message: "404 - Not Found"});
+}
+res.status(200).json(updatedCategory);
+}
+catch (err) {
+res.status(500).json({error: err.message});
+}
+});
+
 //POST add new product to existing category
 app.post('/products/newproduct/:categoryname', async (req, res) => {
 try
