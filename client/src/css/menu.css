@@ -22,10 +22,10 @@
 
 .cb-navbar__container.container {
   max-width: 1320px;
+  
 }
 
 .logo {
-  height: 44px; /* malo veći da se lijepo vide slova i CB simbol */
   width: auto;
   object-fit: contain;
   display: block;
