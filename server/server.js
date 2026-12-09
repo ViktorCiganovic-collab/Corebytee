@@ -252,7 +252,7 @@ for (let i = 0; i < CategoryFound.products.length; i++) {
 
 const categoryToUpdate = await Category.findOneAndUpdate(
   { slug: req.params.slug }, //filter to find the right category in the database
-  { $set: {product: allProducts} }, // Fields to modify
+  { $set: {products: allProducts} }, // Fields to modify
   { new: true, runValidators: true } // optional , return updated document and validate
 )  
 res.status(200).json(categoryToUpdate);
