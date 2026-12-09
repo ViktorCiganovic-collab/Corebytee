@@ -113,7 +113,7 @@ useEffect(() => {
     <div className='catalogue'>
         <Row className='d-flex justify-content-center g-2'>
 
-        <Col lg={3}>
+        <Col lg={3} md={4} xs={5}>
         <aside className="side_menu">
   {categories.map((category) => (
     <div key={category._id || category.name}>
@@ -178,7 +178,7 @@ useEffect(() => {
 
         </Col>
         
-        <Col lg={7}>
+        <Col lg={7} md={7} xs={7}>
                 <section>
                 {chosenCategory?.products?.map((product, index) => (
 
